@@ -2,9 +2,53 @@
 
 {% block content %}
 
-<h1>Add Expense</h1>
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'expenses' %}">Expenses</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Add Expense</li>
+        </ol>
+    </nav>
+
+
+
+    <div class="card">
+        <div class="card-body">
+            <form action="{% url 'expenses' %}" method="post"></form>
+            <div class="from-group mb-3">
+                {% csrf_token %}
+                <label for="amount" class="mb-2">Amount</label>
+                <input type="number" name="amount" class="form-control form-control-sm" id="amount" placeholder="Enter Amount">
+            </div>
+            <div class="from-group mb-3">
+                <label for="description" class="mb-2">Description</label>
+                <input type="text" name="description" class="form-control form-control-sm" id="description"
+                    placeholder="Enter Description">
+            </div>
+            <div class="from-group mb-3">
+                <label for="category" class="mb-2">Category</label>
+                <select  name="category" class="form-control form-control">
+                    {% for category in categories %}
+                    <option name="category" value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="from-group mb-3">
+                <label for="date" class="mb-2">Date of Expense</label>
+                <input type="date" name="date" class="form-control form-control-sm" id="expense_date">
+            </div>
+            
+                <input type="submit" value="Submit" class="btn btn-primary btn-primary-sm">
+            </form>
+        </div>
+
+
+    </div>
+</div>
+
+
+
+
+
 
 {% endblock %}
-
-
-
